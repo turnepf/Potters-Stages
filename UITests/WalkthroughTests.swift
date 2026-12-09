@@ -41,7 +41,7 @@ final class WalkthroughTests: XCTestCase {
         app.launch()
         // Use the last piece in the grid (a Bisqueware bowl) so ideas aren't touched.
         for _ in 0..<15 { app.swipeUp() }
-        app.buttons.matching(identifier: "pieceCell").allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        app.buttons.matching(identifier: "pieceCell").allElementsBoundByIndex.first { $0.isHittable }?.tap()
         snap(app, "m1-before")
         app.buttons["More"].tap()
         app.buttons["Merge with Another Piece…"].tap()
@@ -68,7 +68,7 @@ final class WalkthroughTests: XCTestCase {
         let before = app.staticTexts.matching(counter).firstMatch.label
         snap(app, "p1-before")
 
-        let photo = app.images.matching(identifier: "piecePhoto").allElementsBoundByIndex.last { $0.isHittable }
+        let photo = app.images.matching(identifier: "piecePhoto").allElementsBoundByIndex.first { $0.isHittable }
         photo?.press(forDuration: 1.2)
         snap(app, "p2-menu")
         app.buttons["Move to New Piece"].tap()

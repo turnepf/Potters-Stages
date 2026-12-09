@@ -51,15 +51,14 @@ final class Piece {
         title.isEmpty ? "Untitled" : title
     }
 
-    /// Photos in stage order (Idea first), then oldest to newest within a stage.
+    /// Photos newest to oldest.
     var sortedPhotos: [Photo] {
-        (photos ?? []).sorted { ($0.stage.order, $0.addedAt) < ($1.stage.order, $1.addedAt) }
+        (photos ?? []).sorted { $0.addedAt > $1.addedAt }
     }
 
-    /// The main photo: the newest one taken at the piece's current stage, or the
-    /// furthest-along one before that.
+    /// The main photo: always the newest one.
     var coverPhoto: Photo? {
-        sortedPhotos.last { $0.stage.order <= stage.order } ?? sortedPhotos.last
+        (photos ?? []).max { $0.addedAt < $1.addedAt }
     }
 
     /// Adds a photo from any image data (HEIC, PNG, JPEG…), tagged with a stage.
