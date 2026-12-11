@@ -41,7 +41,7 @@ struct PieceCommands {
             return ["actions": Self.help]
         case "list":
             let stage = try (request["stage"] as? String).map(Self.stage(named:))
-            let pieces = try list(stage: stage, search: request["search"] as? String)
+            let pieces = try list(stage: stage, search: request["search"] as? String, glaze: request["glaze"] as? String)
             return ["pieces": pieces.map(summary)]
         case "get":
             return ["piece": detail(try piece(request))]
@@ -50,7 +50,8 @@ struct PieceCommands {
                 title: request["title"] as? String ?? "",
                 notes: request["notes"] as? String,
                 link: request["link"] as? String,
-                stage: try (request["stage"] as? String).map(Self.stage(named:)) ?? .idea
+                stage: try (request["stage"] as? String).map(Self.stage(named:)) ?? .idea,
+                glazes: try Self.glazes(request["glazes"]) ?? []
             )
             return ["piece": detail(piece)]
         case "update":
@@ -60,7 +61,9 @@ struct PieceCommands {
                        notes: request["notes"] as? String,
                        appendNote: request["appendNote"] as? String,
                        link: request["link"] as? String,
-                       stage: try (request["stage"] as? String).map(Self.stage(named:)))
+                       stage: try (request["stage"] as? String).map(Self.stage(named:)),
+                       glazes: try Self.glazes(request["glazes"]),
+                       addGlazes: try Self.glazes(request["addGlazes"]))
             return ["piece": detail(piece)]
         case "addphoto":
             let piece = try piece(request)
@@ -90,10 +93,10 @@ struct PieceCommands {
     }
 
     static let help: [String: String] = [
-        "list": "Pieces, most recently changed first. Optional: stage, search (matches title and notes).",
+        "list": "Pieces, most recently changed first. Optional: stage, search (matches title, notes and glazes), glaze (exact glaze name).",
         "get": "One piece with its notes, link, stage dates and photos (newest first). Needs id.",
-        "create": "A new piece. Optional: title, notes, link, stage (default idea).",
-        "update": "Change a piece. Needs id. Optional: title, notes (replaces), appendNote (adds a line), link (\"\" removes it), stage.",
+        "create": "A new piece. Optional: title, notes, link, stage (default idea), glazes (list of names).",
+        "update": "Change a piece. Needs id. Optional: title, notes (replaces), appendNote (adds a line), link (\"\" removes it), stage, glazes (list, replaces), addGlazes (list, adds).",
         "addPhoto": "Add a photo. Needs id and imageBase64. Optional: stage (default the piece's stage).",
         "photo": "A photo as base64 JPEG. Needs id. Optional: index (0 = newest), size (thumb or full, default thumb).",
         "stages": "idea, leatherHard, greenware, bisqueware, finished",
@@ -101,22 +104,26 @@ struct PieceCommands {
 
     // MARK: The actions themselves (also used by the Shortcuts actions)
 
-    func list(stage: Stage? = nil, search: String? = nil) throws -> [Piece] {
+    func list(stage: Stage? = nil, search: String? = nil, glaze: String? = nil) throws -> [Piece] {
         let all = try context.fetch(FetchDescriptor<Piece>(sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]))
         let query = search?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return all.filter { piece in
             (stage == nil || piece.stage == stage)
+                && (glaze == nil || piece.usesGlaze(glaze!))
                 && (query.isEmpty
                     || piece.title.localizedCaseInsensitiveContains(query)
-                    || piece.notes.localizedCaseInsensitiveContains(query))
+                    || piece.notes.localizedCaseInsensitiveContains(query)
+                    || piece.glazes.contains { $0.localizedCaseInsensitiveContains(query) })
         }
     }
 
-    func create(title: String, notes: String? = nil, link: String? = nil, stage: Stage = .idea) throws -> Piece {
+    func create(title: String, notes: String? = nil, link: String? = nil, stage: Stage = .idea,
+                glazes: [String] = []) throws -> Piece {
         let piece = Piece(title: title.trimmingCharacters(in: .whitespacesAndNewlines),
                           notes: notes ?? "",
                           inspirationURL: try link.flatMap(Self.webLink),
                           stage: stage)
+        piece.glazes = glazes
         if stage != .idea {
             // A piece created further along still records when it was an idea.
             piece.setReachedDate(.now, for: .idea)
@@ -127,7 +134,7 @@ struct PieceCommands {
     }
 
     func update(_ piece: Piece, title: String? = nil, notes: String? = nil, appendNote: String? = nil,
-                link: String? = nil, stage: Stage? = nil) throws {
+                link: String? = nil, stage: Stage? = nil, glazes: [String]? = nil, addGlazes: [String]? = nil) throws {
         if let title { piece.title = title.trimmingCharacters(in: .whitespacesAndNewlines) }
         if let notes { piece.notes = notes }
         if let appendNote, !appendNote.isEmpty {
@@ -137,6 +144,8 @@ struct PieceCommands {
             piece.inspirationURL = link.isEmpty ? nil : try Self.webLink(link)
         }
         if let stage { piece.stage = stage }
+        if let glazes { piece.glazes = glazes }
+        if let addGlazes { piece.glazes += addGlazes }
         piece.updatedAt = .now
         try context.save()
     }
@@ -183,6 +192,7 @@ struct PieceCommands {
             "id": Self.id(of: piece),
             "title": piece.displayTitle,
             "stage": piece.stage.rawValue,
+            "glazes": piece.glazes,
             "photoCount": piece.photos?.count ?? 0,
             "createdAt": Self.date(piece.createdAt),
             "updatedAt": Self.date(piece.updatedAt),
@@ -212,6 +222,16 @@ struct PieceCommands {
             return stage
         }
         throw Failure("Unknown stage \"\(name)\". Stages: idea, leatherHard, greenware, bisqueware, finished.")
+    }
+
+    /// Glaze names from a request: a list of strings, or one comma-separated string.
+    static func glazes(_ value: Any?) throws -> [String]? {
+        switch value {
+        case nil: return nil
+        case let list as [String]: return list
+        case let text as String: return text.split(separator: ",").map(String.init)
+        default: throw Failure("glazes must be a list of names, like [\"Celadon\", \"Tenmoku\"].")
+        }
     }
 
     static func webLink(_ text: String) throws -> URL {

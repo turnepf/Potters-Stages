@@ -13,6 +13,7 @@
 		3AFC0D11BA6CCCF4AE1DE01B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17CFD6FC4F054799D5F5761 /* Piece.swift */; };
 		4182B51210A8A9D73B8082FA /* ShareModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B059DBA0B6B52A79B8E05FF3 /* ShareModel.swift */; };
 		44B80E14674077F19B849301 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ACD1F52DA15769C94A7201EF /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		49DE838FE9A2435F5B0A466F /* Glazes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF37F2AE1CD4A3CAA07E009B /* Glazes.swift */; };
 		4C34697713F1F5343E21441B /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41F8BBFC656609D6ECED77B1 /* ShareViewController.swift */; };
 		5137CC8BE69F86220836D097 /* ImageTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88FED9A96D092EA5AE96211A /* ImageTools.swift */; };
 		5276D53217BA37863CC85CA6 /* PieceGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4DFA08936525DBE0F8F05D /* PieceGrid.swift */; };
@@ -104,6 +105,7 @@
 		AF4DFA08936525DBE0F8F05D /* PieceGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceGrid.swift; sourceTree = "<group>"; };
 		B059DBA0B6B52A79B8E05FF3 /* ShareModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareModel.swift; sourceTree = "<group>"; };
 		BAEB0415B2F1E6C103CDAF3B /* WebLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebLinkTests.swift; sourceTree = "<group>"; };
+		CF37F2AE1CD4A3CAA07E009B /* Glazes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glazes.swift; sourceTree = "<group>"; };
 		D1CA128AF5E2B0EEB1191962 /* AppActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppActions.swift; sourceTree = "<group>"; };
 		D55E35C7AE914B6C85988562 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		D6FA9DFFA746579C4142F536 /* PieceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceDetailView.swift; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 				DF7D61EA9ED2B85149B38F1E /* Assets.xcassets */,
 				15E900EFD421ACED47AF5ECB /* Backup.swift */,
 				5A912F17A0FEC874D86142E9 /* CloudStatus.swift */,
+				CF37F2AE1CD4A3CAA07E009B /* Glazes.swift */,
 				6616442D9DB105B96DABC7EA /* HomeView.swift */,
 				2C96C4A02040A8BB89085D71 /* PhotoButtons.swift */,
 				A72FB86BE8872B36B66916F3 /* PieceCommands.swift */,
@@ -382,6 +385,7 @@
 				79A4186C9C88C3589D1EEBEF /* AppActions.swift in Sources */,
 				D4AADA21828B4AEE6105721F /* Backup.swift in Sources */,
 				2540B74DF77A440156AF7B96 /* CloudStatus.swift in Sources */,
+				49DE838FE9A2435F5B0A466F /* Glazes.swift in Sources */,
 				D0007E4002C3341F45464D0E /* HomeView.swift in Sources */,
 				5137CC8BE69F86220836D097 /* ImageTools.swift in Sources */,
 				92DC0A43488EC654A1324EBE /* PhotoButtons.swift in Sources */,

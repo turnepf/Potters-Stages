@@ -95,4 +95,20 @@ final class PieceCommandsTests {
         let help = try run(commands, ["action": "help"])
         #expect(help["actions"] != nil)
     }
+
+    @Test func glazesCanBeSetAddedAndFiltered() throws {
+        let commands = makeCommands()
+        let made = try run(commands, ["action": "create", "title": "Bowl", "stage": "finished", "glazes": ["Celadon"]])
+        let id = try #require((made["piece"] as? [String: Any])?["id"] as? String)
+        _ = try run(commands, ["action": "create", "title": "Mug", "stage": "finished"])
+
+        let updated = try run(commands, ["action": "update", "id": id, "addGlazes": ["Tenmoku", "celadon"]])
+        #expect((updated["piece"] as? [String: Any])?["glazes"] as? [String] == ["Celadon", "Tenmoku"])
+
+        let filtered = try run(commands, ["action": "list", "glaze": "tenmoku"])
+        #expect((filtered["pieces"] as? [[String: Any]])?.map { $0["title"] as? String } == ["Bowl"])
+
+        let searched = try run(commands, ["action": "list", "search": "cela"])
+        #expect((searched["pieces"] as? [[String: Any]])?.count == 1)
+    }
 }
