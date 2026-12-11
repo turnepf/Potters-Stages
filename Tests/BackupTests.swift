@@ -51,11 +51,11 @@ final class BackupTests {
             #expect(restored.reachedDate(for: stage) == original.reachedDate(for: stage))
         }
         let photos = restored.sortedPhotos
-        #expect(photos.map(\.imageData) == [Data([1, 2, 3]), Data([5, 6])])
-        #expect(photos.map(\.thumbnail) == [Data([4]), nil])
-        #expect(photos.map(\.stage) == [.idea, .greenware])
+        #expect(photos.map(\.imageData) == [Data([5, 6]), Data([1, 2, 3])])
+        #expect(photos.map(\.thumbnail) == [nil, Data([4])])
+        #expect(photos.map(\.stage) == [.greenware, .idea])
         #expect(photos.map(\.addedAt) == original.sortedPhotos.map(\.addedAt))
-        #expect(photos.map(\.fingerprint) == ["abc", nil])
+        #expect(photos.map(\.fingerprint) == [nil, "abc"])
     }
 
     @Test func importingTwiceAddsNothingTheSecondTime() throws {
@@ -84,5 +84,19 @@ final class BackupTests {
         var backup = Backup()
         backup.version = Backup.currentVersion + 1
         #expect(throws: BackupError.self) { try Backup.decode(backup.encoded()) }
+    }
+
+    @Test func glazesSurviveARoundTrip() throws {
+        let source = makeContext()
+        let piece = makeSamplePiece(in: source)
+        piece.glazes = ["Celadon", " Tenmoku ", "celadon", ""]
+        #expect(piece.glazes == ["Celadon", "Tenmoku"])
+        try source.save()
+
+        let destination = makeContext()
+        try Backup.decode(Backup(from: source).encoded()).restore(into: destination)
+        let restored = try #require(destination.fetch(FetchDescriptor<Piece>()).first)
+        #expect(restored.glazes == ["Celadon", "Tenmoku"])
+        #expect(restored.usesGlaze("TENMOKU"))
     }
 }

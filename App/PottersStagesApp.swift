@@ -3,9 +3,13 @@ import SwiftUI
 
 @main
 struct PottersStagesApp: App {
-    private let container = ScreenshotMode.container ?? Store.makeContainer()
+    private let container = AppData.container
 
-    init() { SyncMonitor.shared.start() }
+    init() {
+        SyncMonitor.shared.start()
+        // Lets Siri phrases name pieces ("Add a note to Butter Dish…").
+        PottersStagesShortcuts.updateAppShortcutParameters()
+    }
 
     var body: some Scene {
         WindowGroup {

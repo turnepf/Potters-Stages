@@ -18,6 +18,8 @@ nonisolated struct Backup: Codable {
         var title: String
         var notes: String
         var inspirationURL: String?
+        /// Missing in backups made before glazes existed.
+        var glazes: [String]?
         var stageRaw: String
         var createdAt: Date
         var updatedAt: Date
@@ -69,6 +71,7 @@ extension Backup {
                 title: piece.title,
                 notes: piece.notes,
                 inspirationURL: piece.inspirationURL?.absoluteString,
+                glazes: piece.glazes,
                 stageRaw: piece.stageRaw,
                 createdAt: piece.createdAt,
                 updatedAt: piece.updatedAt,
@@ -113,6 +116,7 @@ extension Backup {
             }
             let piece = Piece(title: record.title, notes: record.notes)
             piece.inspirationURL = record.inspirationURL.flatMap(URL.init(string:)).flatMap { $0.isWebLink ? $0 : nil }
+            piece.glazes = record.glazes ?? []
             piece.stageRaw = record.stageRaw
             piece.createdAt = record.createdAt
             piece.updatedAt = record.updatedAt

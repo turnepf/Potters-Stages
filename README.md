@@ -25,6 +25,6 @@ open PottersStages.xcodeproj
 ## Layout
 
 - `Shared/`: the model (`Piece`, `Photo`), stages, image helpers, and the store setup, used by both targets
-- `App/`: the main app's screens
+- `App/`: the main app's screens, plus Shortcuts/Siri actions (see [docs/SHORTCUTS_AND_CLAUDE.md](docs/SHORTCUTS_AND_CLAUDE.md))
 - `ShareExtension/`: the share sheet (new piece or add to an existing one)
 - `UITests/`: a simulator walkthrough (`xcodebuild test`)
