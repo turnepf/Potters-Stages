@@ -22,7 +22,7 @@ asks for it. Don't install Xcode builds on his devices: a development build repl
 installed app and switches that device to the separate Development data. Use the Simulator
 for quick checks instead.
 
-## Status (2026-12-09)
+## Status (2026-12-12)
 
 - [x] App Store Connect record "Potter's Stages" (iOS + macOS), SKU `pottersstages01`.
 - [x] CloudKit schema deployed to Production (`CD_Piece`, `CD_Photo`, `Users`).
@@ -64,9 +64,11 @@ for quick checks instead.
       schema change. What's New text in `whats-new-1.0.5.txt`. Submitted for review 2026-12-09
       (iOS submission `b0874a67-3c85-4f8b-b9c4-f4b2143901a2`, macOS
       `5906a644-cfe1-4b45-8b10-1b2c60f83870`). Both release automatically on approval.
-- [ ] iOS and macOS 1.0.6 (build 9), glazes on pieces with a glaze filter (PR 12). **CloudKit
+- [x] iOS and macOS 1.0.6 (build 9), glazes on pieces with a glaze filter (PR 12). **CloudKit
       schema change:** `CD_Piece.CD_glazeList` (String) added to Development and deployed to
-      Production 2026-12-12. Not yet uploaded. What's New text in `whats-new-1.0.6.txt`.
+      Production 2026-12-12. Uploaded 2026-12-12. What's New text in `whats-new-1.0.6.txt`.
+      Submitted for review 2026-12-12 (iOS submission `725333d3-c62b-44bf-8ed2-af7041c73283`,
+      macOS `e3d32101-c187-48cd-8eae-30103ffa1449`). Both release automatically on approval.
 
 ## Moving the pieces from Development to Production
 
