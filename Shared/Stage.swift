@@ -1,7 +1,8 @@
+import AppIntents
 import SwiftUI
 
 /// The five stages a piece moves through, in order.
-nonisolated enum Stage: String, CaseIterable, Identifiable {
+nonisolated enum Stage: String, CaseIterable, Identifiable, AppEnum {
     case idea
     case leatherHard
     case greenware
@@ -9,6 +10,16 @@ nonisolated enum Stage: String, CaseIterable, Identifiable {
     case finished
 
     var id: String { rawValue }
+
+    // How Shortcuts and Siri show the stages.
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Stage"
+    static let caseDisplayRepresentations: [Stage: DisplayRepresentation] = [
+        .idea: "Idea",
+        .leatherHard: "Leather Hard",
+        .greenware: "Greenware",
+        .bisqueware: "Bisqueware",
+        .finished: "Finished",
+    ]
 
     var name: String {
         switch self {

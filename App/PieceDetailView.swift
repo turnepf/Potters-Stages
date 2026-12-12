@@ -85,7 +85,7 @@ struct PieceDetailView: View {
         piece.inspirationURL.flatMap { $0.isWebLink ? $0 : nil }
     }
 
-    /// All photos side by side, newest on the right (shown first). Swipe to see earlier stages.
+    /// All photos side by side, newest first on the left. Swipe left to see older ones.
     /// Tapping an Idea photo (usually a screenshot of the post) opens the inspiration link.
     private var photoStrip: some View {
         VStack(spacing: 12) {
@@ -112,7 +112,6 @@ struct PieceDetailView: View {
                 }
                 .scrollTargetBehavior(.viewAligned)
                 .scrollIndicators(photos.count > 1 ? .visible : .hidden)
-                .defaultScrollAnchor(.trailing)
             }
 
             if let url = inspirationLink {

@@ -22,7 +22,7 @@ asks for it. Don't install Xcode builds on his devices: a development build repl
 installed app and switches that device to the separate Development data. Use the Simulator
 for quick checks instead.
 
-## Status (2026-11-24)
+## Status (2026-12-09)
 
 - [x] App Store Connect record "Potter's Stages" (iOS + macOS), SKU `pottersstages01`.
 - [x] CloudKit schema deployed to Production (`CD_Piece`, `CD_Photo`, `Users`).
@@ -58,6 +58,12 @@ for quick checks instead.
       `whats-new-1.0.4.txt`. Submitted for review 2026-11-24 (iOS submission
       `68ea56f5-fc63-4c3f-af6b-e8dd1079550f`, macOS `f023e919-9b2e-4f56-bd80-298413e4990a`).
       Both release automatically on approval.
+- [x] iOS and macOS 1.0.4 approved and live (READY_FOR_SALE).
+- [x] iOS and macOS 1.0.5 (build 8), photos newest first plus Shortcuts/Siri actions and the
+      JSON command action (`docs/SHORTCUTS_AND_CLAUDE.md`), uploaded 2026-12-09. No CloudKit
+      schema change. What's New text in `whats-new-1.0.5.txt`. Submitted for review 2026-12-09
+      (iOS submission `b0874a67-3c85-4f8b-b9c4-f4b2143901a2`, macOS
+      `5906a644-cfe1-4b45-8b10-1b2c60f83870`). Both release automatically on approval.
 
 ## Moving the pieces from Development to Production
 

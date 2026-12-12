@@ -1,0 +1,3 @@
+Photos now show newest first, and the newest photo is always the one on the home screen.
+
+New Shortcuts and Siri actions: list your pieces, move a piece to a stage, add a photo or a note, or start a new piece, without opening the app. Try "Move a piece in Potter's Stages."
