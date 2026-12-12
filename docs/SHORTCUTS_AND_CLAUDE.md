@@ -40,10 +40,10 @@ Every reply has `"ok": true` or `"ok": false` with an `"error"`. Pieces are name
 | Request | Notes |
 |---|---|
 | `{"action": "help"}` | Lists the actions |
-| `{"action": "list", "stage": "greenware", "search": "mug"}` | Both filters optional |
+| `{"action": "list", "stage": "greenware", "search": "mug", "glaze": "Celadon"}` | All filters optional; search also matches glazes |
 | `{"action": "get", "id": "…"}` | Notes, link, stage dates, photos (newest first) |
-| `{"action": "create", "title": "Mug", "stage": "idea", "notes": "…", "link": "…"}` | Only title matters; rest optional |
-| `{"action": "update", "id": "…", "stage": "…", "title": "…", "notes": "…", "appendNote": "…", "link": "…"}` | Send only what changes; `"link": ""` removes the link |
+| `{"action": "create", "title": "Mug", "stage": "idea", "notes": "…", "link": "…", "glazes": ["Celadon"]}` | Only title matters; rest optional |
+| `{"action": "update", "id": "…", "stage": "…", "title": "…", "notes": "…", "appendNote": "…", "link": "…", "glazes": […], "addGlazes": […]}` | Send only what changes; `"link": ""` removes the link; `glazes` replaces the list, `addGlazes` adds to it |
 | `{"action": "addPhoto", "id": "…", "imageBase64": "…", "stage": "…"}` | Any image format; duplicates are refused |
 | `{"action": "photo", "id": "…", "index": 0, "size": "thumb"}` | Base64 JPEG; index 0 is the newest, size `thumb` or `full` |
 

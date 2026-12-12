@@ -5,6 +5,7 @@ import SwiftUI
 struct PieceGrid: View {
     let filter: StageFilter
     let searchText: String
+    @Binding var glaze: String?
 
     @Query(sort: \Piece.updatedAt, order: .reverse) private var pieces: [Piece]
     @Environment(\.modelContext) private var context
@@ -40,9 +41,26 @@ struct PieceGrid: View {
             }
             .padding()
         }
+        .toolbar {
+            // Glazes used by pieces in this view; the filter is only offered once there are some.
+            let available = glazesInView
+            if !available.isEmpty || glaze != nil {
+                ToolbarItem(placement: .automatic) {
+                    GlazeFilterMenu(glaze: $glaze, available: available)
+                }
+            }
+        }
         .overlay {
             if sections.isEmpty {
-                if searchText.isEmpty {
+                if let glaze, searchText.isEmpty {
+                    ContentUnavailableView {
+                        Label("No \(glaze) Pieces Here", systemImage: "drop")
+                    } description: {
+                        Text("No pieces in \(filter.name) use that glaze.")
+                    } actions: {
+                        Button("Show All Glazes") { self.glaze = nil }
+                    }
+                } else if searchText.isEmpty {
                     ContentUnavailableView("No Pieces", systemImage: "square.grid.2x2",
                                            description: Text("Tap + to add a piece."))
                 } else {
@@ -80,7 +98,11 @@ struct PieceGrid: View {
 
     /// Searching looks through every piece, whichever view you're on.
     private var sections: [(stage: Stage, pieces: [Piece])] {
-        let matching = pieces.filter { (!searchText.isEmpty || filter.includes($0.stage)) && matchesSearch($0) }
+        let matching = pieces.filter {
+            (!searchText.isEmpty || filter.includes($0.stage))
+                && (glaze == nil || $0.usesGlaze(glaze!))
+                && matchesSearch($0)
+        }
         return Stage.allCases.compactMap { stage in
             let inStage = matching.filter { $0.stage == stage }
             return inStage.isEmpty ? nil : (stage, inStage)
@@ -91,6 +113,12 @@ struct PieceGrid: View {
         searchText.isEmpty
             || piece.title.localizedStandardContains(searchText)
             || piece.notes.localizedStandardContains(searchText)
+            || piece.glazes.contains { $0.localizedStandardContains(searchText) }
+    }
+
+    /// Glazes on the pieces this view shows (before the glaze filter), A to Z.
+    private var glazesInView: [String] {
+        pieces.filter { filter.includes($0.stage) }.allGlazes
     }
 }
 

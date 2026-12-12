@@ -20,6 +20,14 @@ struct PieceDetailView: View {
                 photoStrip
                 stageControls
 
+                if !piece.glazes.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Glazes")
+                            .font(.headline)
+                        GlazeTags(glazes: piece.glazes)
+                    }
+                }
+
                 if !piece.notes.isEmpty {
                     Text(piece.notes)
                         .textSelection(.enabled)

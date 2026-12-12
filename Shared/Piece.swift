@@ -10,6 +10,8 @@ final class Piece {
     var inspirationURL: URL?
     /// Stored as a String so it syncs and filters reliably; use `stage` in code.
     var stageRaw: String = Stage.idea.rawValue
+    /// Glazes used, one per line. Stored as a String so it syncs simply; use `glazes` in code.
+    var glazeList: String = ""
 
     /// All photos of this piece, each tagged with the stage it was taken at.
     @Relationship(deleteRule: .cascade, inverse: \Photo.piece)
@@ -45,6 +47,24 @@ final class Piece {
             }
             updatedAt = .now
         }
+    }
+
+    /// Glazes used on this piece, in the order they were added. Setting it trims blanks
+    /// and drops repeats (ignoring case).
+    var glazes: [String] {
+        get { glazeList.split(separator: "\n").map(String.init) }
+        set { glazeList = Self.cleanGlazes(newValue).joined(separator: "\n") }
+    }
+
+    static func cleanGlazes(_ names: [String]) -> [String] {
+        var seen = Set<String>()
+        return names
+            .map { $0.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }
+    }
+
+    func usesGlaze(_ name: String) -> Bool {
+        glazes.contains { $0.caseInsensitiveCompare(name) == .orderedSame }
     }
 
     var displayTitle: String {
@@ -127,6 +147,7 @@ final class Piece {
                 otherNotes += (otherNotes.isEmpty ? "" : "\n") + otherURL.absoluteString
             }
         }
+        glazes += other.glazes
         notes = [notes, otherNotes].filter { !$0.isEmpty }.joined(separator: "\n\n")
         if other.stage.order > stage.order {
             stageRaw = other.stageRaw  // set directly so the history isn't restamped

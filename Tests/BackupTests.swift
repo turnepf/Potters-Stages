@@ -85,4 +85,18 @@ final class BackupTests {
         backup.version = Backup.currentVersion + 1
         #expect(throws: BackupError.self) { try Backup.decode(backup.encoded()) }
     }
+
+    @Test func glazesSurviveARoundTrip() throws {
+        let source = makeContext()
+        let piece = makeSamplePiece(in: source)
+        piece.glazes = ["Celadon", " Tenmoku ", "celadon", ""]
+        #expect(piece.glazes == ["Celadon", "Tenmoku"])
+        try source.save()
+
+        let destination = makeContext()
+        try Backup.decode(Backup(from: source).encoded()).restore(into: destination)
+        let restored = try #require(destination.fetch(FetchDescriptor<Piece>()).first)
+        #expect(restored.glazes == ["Celadon", "Tenmoku"])
+        #expect(restored.usesGlaze("TENMOKU"))
+    }
 }

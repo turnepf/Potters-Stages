@@ -50,6 +50,8 @@ struct HomeView: View {
     @State private var filter: StageFilter = .inProgress
     @State private var path: [Piece] = []
     @State private var searchText = ""
+    /// Show only pieces with this glaze (nil = all).
+    @State private var glaze: String?
     @State private var isAdding = false
 
     var body: some View {
@@ -111,9 +113,9 @@ struct HomeView: View {
     }
 
     private var grid: some View {
-        PieceGrid(filter: filter, searchText: searchText)
+        PieceGrid(filter: filter, searchText: searchText, glaze: $glaze)
             .navigationTitle(filter.name)
-            .searchable(text: $searchText, prompt: "Search titles and notes")
+            .searchable(text: $searchText, prompt: "Search titles, notes and glazes")
             .navigationDestination(for: Piece.self) { piece in
                 PieceDetailView(piece: piece)
             }
