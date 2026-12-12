@@ -64,6 +64,9 @@ for quick checks instead.
       schema change. What's New text in `whats-new-1.0.5.txt`. Submitted for review 2026-12-09
       (iOS submission `b0874a67-3c85-4f8b-b9c4-f4b2143901a2`, macOS
       `5906a644-cfe1-4b45-8b10-1b2c60f83870`). Both release automatically on approval.
+- [ ] iOS and macOS 1.0.6 (build 9), glazes on pieces with a glaze filter (PR 12). **CloudKit
+      schema change:** `CD_Piece.CD_glazeList` (String) added to Development and deployed to
+      Production 2026-12-12. Not yet uploaded. What's New text in `whats-new-1.0.6.txt`.
 
 ## Moving the pieces from Development to Production
 
